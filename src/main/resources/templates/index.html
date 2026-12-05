@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="nl" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DeHet</title>
+</head>
+<body>
+
+    <h1>DeHet – teller en lidwoordcontrole</h1>
+
+    <form method="post" th:action="@{/analyse}">
+        <label for="text">Jouw tekst:</label>
+        <textarea id="text" name="text" rows="10" cols="60"
+                  placeholder="Plak hier je Nederlandse tekst..."></textarea>
+        <br>
+        <button type="submit">Analyseer</button>
+    </form>
+
+</body>
+</html>
