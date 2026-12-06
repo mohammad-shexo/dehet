@@ -64,6 +64,13 @@
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+
+		<dependency>
+			<groupId>org.languagetool</groupId>
+			<artifactId>language-nl</artifactId>
+			<version>6.8</version>
+		</dependency>
+
 	</dependencies>
 
 	<build>
