@@ -27,8 +27,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 // @WebMvcTest laadt alleen de web-laag: deze controller, Thymeleaf en MockMvc.
 // De echte services (en dus LanguageTool en gender.tsv) worden niet geladen, daarom is de test snel.
-@WebMvcTest(TelController.class)
-class TelControllerTest {
+@WebMvcTest(DeHetController.class)
+class DeHetControllerTest {
 
     private static final String TEKST = "de kat en het huis en de huis";
 

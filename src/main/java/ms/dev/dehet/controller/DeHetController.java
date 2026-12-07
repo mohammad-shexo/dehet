@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.List;
 
 @Controller
-public class TelController {
+public class DeHetController {
 
     private final TelService telService;
     private final LidwoordControleService lidwoordControleService;
@@ -23,8 +23,8 @@ public class TelController {
 
     // Constructor-injectie: Spring geeft hier zelf de service-beans mee.
     // Bij één constructor is @Autowired niet nodig.
-    public TelController(TelService telService, LidwoordControleService lidwoordControleService,
-                         LanguageToolService languageToolService) {
+    public DeHetController(TelService telService, LidwoordControleService lidwoordControleService,
+                           LanguageToolService languageToolService) {
         this.telService = telService;
         this.lidwoordControleService = lidwoordControleService;
         this.languageToolService = languageToolService;
