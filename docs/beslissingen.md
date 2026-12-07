@@ -59,3 +59,14 @@ als fout wordt aangeduid.
   samenstellingen die er niet in staan. Een onbekend woord kan dus correct zijn.
 - Regels met `-` (eigennamen/afkortingen) en kapotte regels in het bestand (bv. `hh	kabinetslid`)
   worden bij het inlezen overgeslagen.
+
+## 7. Verkleinwoorden (-je, -tje)
+
+- **Wat de app doet:** verkleinwoorden worden alleen gecontroleerd als ze in de lijst staan.
+  Er is geen aparte regel "een woord op -je is altijd het".
+- **Waarom:** de lijst bevat al 453 verkleinwoorden met `het` (bv. `hondje`, `kopje`, `tafeltje`),
+  dus "de hondje" wordt gevonden. Een regel op de uitgang -je zou ook woorden raken die geen
+  verkleinwoord zijn, bv. `de kastanje`, `de bonje`, `de plunje` of `de flottielje`. Volgens de
+  algemene regel (bij twijfel niets melden) is er daarom geen extra regel.
+- **Beperking:** een verkleinwoord dat niet in de lijst staat, wordt overgeslagen (zie punt 6).
+  "de boompje", "de fietsje" en "de stoeltje" worden dus niet als fout gemeld.
