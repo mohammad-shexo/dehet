@@ -1,21 +1,49 @@
 <!DOCTYPE html>
 <html lang="nl" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
-    <title>DeHet</title>
+    <title>DeHet – teller</title>
+    <style>
+        body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
+        textarea { width: 100%; }
+        .fout { color: #b00020; font-weight: bold; }
+    </style>
 </head>
 <body>
+<h1>DeHet-teller</h1>
 
-    <h1>DeHet – teller en lidwoordcontrole</h1>
+<form th:action="@{/tel}" method="post">
+    <label for="tekst">Plak of typ je tekst:</label><br>
+    <!-- Bij een textarea staat de inhoud tussen de tags, dus th:text (niet th:value) -->
+    <textarea id="tekst" name="tekst" rows="8" th:text="${tekst}"></textarea><br>
+    <button type="submit">Tel</button>
+</form>
 
-    <form method="post" th:action="@{/analyse}">
-        <label for="text">Jouw tekst:</label>
-        <textarea id="text" name="text" rows="10" cols="60"
-                  placeholder="Plak hier je Nederlandse tekst..."></textarea>
-        <br>
-        <button type="submit">Analyseer</button>
-    </form>
+<!-- Alleen tonen als er een foutmelding in het Model zit -->
+<p class="fout" th:if="${fout}" th:text="${fout}">Foutmelding</p>
 
+<!-- Alleen tonen als er een resultaat is -->
+<div th:if="${resultaat}">
+    <h2>Resultaat</h2>
+    <p>Aantal "de": <strong th:text="${resultaat.aantalDe()}">0</strong></p>
+    <p>Aantal "het": <strong th:text="${resultaat.aantalHet()}">0</strong></p>
+    <p th:if="${resultaat.isGelijkspel()}">Het is gelijkspel!</p>
+    <p th:unless="${resultaat.isGelijkspel()}">
+        Winnaar: <strong th:text="${resultaat.winnaar()}">de</strong>
+    </p>
+</div>
+
+<!-- Alleen tonen als de lidwoordcontrole uitgevoerd is -->
+<div th:if="${fouten != null}">
+    <h2>Lidwoordcontrole (gender.tsv)</h2>
+    <p th:if="${fouten.isEmpty()}">Geen foute lidwoorden gevonden.</p>
+    <ul th:unless="${fouten.isEmpty()}">
+        <li th:each="fout : ${fouten}">
+            <span class="fout" th:text="${fout.fouteVorm()}">de huis</span>
+            → <strong th:text="${fout.verbetering()}">het huis</strong>
+            (woord <span th:text="${fout.positie()}">1</span>)
+        </li>
+    </ul>
+</div>
 </body>
 </html>
