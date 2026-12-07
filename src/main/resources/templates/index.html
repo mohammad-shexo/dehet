@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <title>DeHet – teller</title>
     <style>
-        body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
+        body { font-family: sans-serif; max-width: 1000px; margin: 2rem auto; }
         textarea { width: 100%; }
         .fout { color: #b00020; font-weight: bold; }
+        /* De twee controles naast elkaar, elk even breed */
+        .naast-elkaar { display: flex; gap: 2rem; }
+        .naast-elkaar > div { flex: 1; }
     </style>
 </head>
 <body>
@@ -33,17 +36,35 @@
     </p>
 </div>
 
-<!-- Alleen tonen als de lidwoordcontrole uitgevoerd is -->
-<div th:if="${fouten != null}">
-    <h2>Lidwoordcontrole (gender.tsv)</h2>
-    <p th:if="${fouten.isEmpty()}">Geen foute lidwoorden gevonden.</p>
-    <ul th:unless="${fouten.isEmpty()}">
-        <li th:each="fout : ${fouten}">
-            <span class="fout" th:text="${fout.fouteVorm()}">de huis</span>
-            → <strong th:text="${fout.verbetering()}">het huis</strong>
-            (woord <span th:text="${fout.positie()}">1</span>)
-        </li>
-    </ul>
+<!-- Alleen tonen als de controles uitgevoerd zijn; links de eigen controle, rechts LanguageTool -->
+<div class="naast-elkaar" th:if="${fouten != null}">
+    <div>
+        <h2>Eigen controle (gender.tsv)</h2>
+        <p th:if="${fouten.isEmpty()}">Geen foute lidwoorden gevonden.</p>
+        <ul th:unless="${fouten.isEmpty()}">
+            <li th:each="fout : ${fouten}">
+                <span class="fout" th:text="${fout.fouteVorm()}">de huis</span>
+                → <strong th:text="${fout.verbetering()}">het huis</strong>
+                (woord <span th:text="${fout.positie()}">1</span>)
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <h2>LanguageTool</h2>
+        <p th:if="${languageToolFouten.isEmpty()}">Geen foute lidwoorden gevonden.</p>
+        <ul th:unless="${languageToolFouten.isEmpty()}">
+            <li th:each="ltFout : ${languageToolFouten}">
+                <span class="fout" th:text="${ltFout.fragment()}">het auto</span>
+                <!-- De suggesties alleen tonen als LanguageTool er gaf -->
+                <span th:if="${ltFout.suggesties() != null}">
+                    → <strong th:text="${ltFout.suggesties()}">de auto</strong>
+                </span>
+                <br>
+                <small th:text="${ltFout.uitleg()}">Uitleg van LanguageTool</small>
+            </li>
+        </ul>
+    </div>
 </div>
 </body>
 </html>

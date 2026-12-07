@@ -1,7 +1,9 @@
 package ms.dev.dehet.controller;
 
+import ms.dev.dehet.model.LanguageToolFout;
 import ms.dev.dehet.model.LidwoordFout;
 import ms.dev.dehet.model.TelResultaat;
+import ms.dev.dehet.service.LanguageToolService;
 import ms.dev.dehet.service.LidwoordControleService;
 import ms.dev.dehet.service.TelService;
 import org.springframework.stereotype.Controller;
@@ -17,12 +19,15 @@ public class TelController {
 
     private final TelService telService;
     private final LidwoordControleService lidwoordControleService;
+    private final LanguageToolService languageToolService;
 
     // Constructor-injectie: Spring geeft hier zelf de service-beans mee.
     // Bij één constructor is @Autowired niet nodig.
-    public TelController(TelService telService, LidwoordControleService lidwoordControleService) {
+    public TelController(TelService telService, LidwoordControleService lidwoordControleService,
+                         LanguageToolService languageToolService) {
         this.telService = telService;
         this.lidwoordControleService = lidwoordControleService;
+        this.languageToolService = languageToolService;
     }
 
     @GetMapping("/")
@@ -45,6 +50,9 @@ public class TelController {
 
         List<LidwoordFout> fouten = lidwoordControleService.controleer(tekst);
         model.addAttribute("fouten", fouten);
+
+        List<LanguageToolFout> languageToolFouten = languageToolService.controleer(tekst);
+        model.addAttribute("languageToolFouten", languageToolFouten);
         return "index";
     }
 }
